@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays C/W | Ass</title>
+    <style>
+        body {
+            height: 50vh;
+            background-color: #cfc4ec;
+        }
+
+        .contain {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin-left: 30px;
+            padding: 60px 0px 0px 80px;
+        }
+
+        .cont2 {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cont2 button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cont3 {
+            display: flex;
+            gap: 10px;
+        }
+
+        .inpt {
+            height: 35px;
+            width: 27%;
+            background-color: #8863b3;
+            border-radius: 6px;
+        }
+
+        #silly {
+            width: 90%;
+            margin: 7px;
+            outline: none;
+            border: none;
+            background: none;
+            color: aliceblue;
+            font-size: 18px;
+        }
+
+        #second {
+            width: 90%;
+            margin: 7px;
+            outline: none;
+            border: none;
+            background: none;
+            color: aliceblue;
+            font-size: 18px;
+        }
+
+        button {
+            width: 14%;
+            height: 48px;
+            background: linear-gradient(#fcbb38, #f50a85);
+            border-radius: 5px;
+            border: 1px solid pink;
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        #bont {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .icon-circle {
+            border: 2px solid white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contain">
+        <div class="cont2">
+            <button onclick="add()">Add Member <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"
+                        fill="#FFFFFF">
+                        <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+                    </svg></button>
+            <div class="inpt">
+                <input type="text" id="silly">
+            </div>
+            <button onclick="dele()">Delete Member <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"
+                        fill="#FFFFFF">
+                        <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+                    </svg></button>
+        </div>
+        <div class="cont3">
+            <div class="inpt">
+                <input type="number" id="second">
+            </div>
+            <button id="bont" onclick="result()">Delete Index <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"
+                        fill="#FFFFFF">
+                        <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+                    </svg>
+                </div></button>
+        </div>
+    </div>
+    <h3 id="words"></h3>
+</body>
+
+</html>
+<script>
+
+    let input = document.getElementById('silly')
+    let words = document.getElementById('words')
+    let arr = []
+
+    function add() {
+        arr.push(input.value.trim()[0].toUpperCase() + input.value.trim().slice(1).toLowerCase())
+        words.innerHTML = arr.join(',  ')
+        words.style.fontSize = '40px';
+        console.log(arr);
+    }
+
+    function dele() {
+        arr.pop(input.value.trim())
+        words.innerHTML = arr.join(',  ')
+        console.log(arr);
+    }
+
+
+
+    function result() {
+        let sec = document.getElementById('second')
+        if (sec.value.trim() === '') {
+            alert('Input a number')
+        } else {
+            arr.splice(sec.value.trim(), 1)
+            words.innerHTML = arr.join(', ')
+            words.style.fontSize = '40px'
+            console.log(arr);
+        }
+
+
+    }
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slice</title>
+</head>
+<body>
+<input type="text" id="silly">
+<button onclick="add()">Add Member</button>
+<button onclick="dele()">Delete Member</button>
+
+<input type="number" id="second">
+<button onclick="result()">Delete By Index</button>
+
+
+
+
+<input type="text" id="sail" >
+<button onclick="adds()">be add</button>
+<button onclick="deletes()">be dele</button>
+<p id="none"></p>
+<input type="number" id="third">
+<button onclick="check()">Delete By Index</button> 
+
+</body>
+</html> -->
+<!-- <script>
+
+    // let inpt = document.getElementById('sail')
+    // let ppp = document.getElementById('none')
+    // let arr = []
+
+    // function adds() {
+    //     arr.push(inpt.value.trim())
+    //     ppp.innerHTML = arr
+    //     console.log(arr);  
+    // }
+    //     function deletes() {
+    //     arr.pop(inpt.value.trim())
+    //     ppp.innerHTML = arr
+    //     console.log(arr);  
+    // }
+    // function check() {
+    //     let thir = document.getElementById('third')
+    //     arr.splice(thir.value.trim(), 1)
+    //             ppp.innerHTML = arr
+    //     console.log(arr);
+    // }
+
+
+// let input = document.getElementById('silly')
+// let arr = []
+
+// function add() {
+// arr.push(input.value.trim())
+// console.log(arr);
+// }
+
+// function dele() {
+// arr.pop(input.value.trim())
+// console.log(arr);
+// }
+
+
+
+// function result() {
+// let sec = document.getElementById('second')
+// if (sec.value.trim() === '') {
+// alert('Input a number')
+// } else {
+// arr.splice(sec.value.trim(), 1 )
+// console.log(arr);
+// }
+
+
+// }
+
+</script> -->
